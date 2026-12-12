@@ -4,7 +4,7 @@ using UnityEngine;
 public class DayNightCycle : MonoBehaviour
 {
     [Header("Timer Settings")]
-    [SerializeField] private float dayDurationSeconds = 600f; // 10 minutos
+    [SerializeField] private float dayDurationSeconds = 1000f; // 10 minutos
     [SerializeField] private TMP_Text timerText;
 
     [Header("Main Light (Directional)")]
@@ -27,7 +27,7 @@ public class DayNightCycle : MonoBehaviour
     private float timeRemaining;
     private bool dayActive = true;
 
-    [SerializeField] private TrustSystem trustSystem; // Arrastra aquí el script en el inspector
+    [SerializeField] private TrustSystem trustSystem; // Arrastra aquï¿½ el script en el inspector
 
     private void Start()
     {
@@ -94,14 +94,14 @@ public class DayNightCycle : MonoBehaviour
         float t = 1f - (timeRemaining / dayDurationSeconds);
         windowSpotlight.color = Color.Lerp(spotDayColor, spotNightColor, t);
         windowSpotlight.intensity = baseSpotIntensity * spotIntensityCurve.Evaluate(t);
-        // Mantiene la rotación del spotlight original (no se modifica en runtime)
+        // Mantiene la rotaciï¿½n del spotlight original (no se modifica en runtime)
     }
 
     private void EndOfDay()
     {
         dayActive = false;
-        Debug.Log("El día ha terminado. Fin de jornada.");
-        Debug.Log("[DayNightCycle] Día terminado, mostrando puntuación...");
+        Debug.Log("El dï¿½a ha terminado. Fin de jornada.");
+        Debug.Log("[DayNightCycle] Dï¿½a terminado, mostrando puntuaciï¿½n...");
         if (trustSystem != null)
             trustSystem.MostrarPanelFinal();
     }

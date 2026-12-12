@@ -202,4 +202,27 @@ public class InspectionTracker : MonoBehaviour
                c == ItemCharacteristic.LlamasDemoniacas ||
                c == ItemCharacteristic.MovimientoEspontaneo;
     }
+
+    public bool ValidateClassification(MagicItemBehaviour item, MagicItemDataSO.ItemClassification chosen, out int correctCount)
+    {
+        correctCount = 0;
+        if (item == null) return false;
+
+        foreach (var c in item.inspectedCharacteristics)
+        {
+            bool isCorrect = false;
+            switch (chosen)
+            {
+                case MagicItemDataSO.ItemClassification.Vendible:
+                    isCorrect = IsVendibleCharacteristic(c); break;
+                case MagicItemDataSO.ItemClassification.Contenible:
+                    isCorrect = IsContenibleCharacteristic(c); break;
+                case MagicItemDataSO.ItemClassification.Destruible:
+                    isCorrect = IsDestruibleCharacteristic(c); break;
+            }
+            if (isCorrect) correctCount++;
+        }
+
+        return correctCount >= 3;
+    }
 }

@@ -99,7 +99,7 @@ public class ItemContainer : MonoBehaviour
 
         if (item != null && item.data != null)
         {
-            bool correct = ValidateClassification(item.data);
+            bool correct = ValidateClassification(item);
 
             if (correct)
             {
@@ -146,7 +146,8 @@ public class ItemContainer : MonoBehaviour
             return;
         }
 
-        bool correct = ValidateClassification(data);
+        MagicItemBehaviour item = obj.GetComponent<MagicItemBehaviour>();
+        bool correct = ValidateClassification(item);
 
         if (correct)
         {
@@ -176,20 +177,17 @@ public class ItemContainer : MonoBehaviour
     }
 
     //  NUEVA L�GICA DE VALIDACI�N
-    private bool ValidateClassification(MagicItemDataSO data)
+    private bool ValidateClassification(MagicItemBehaviour item)
     {
-        // Si no hay tracker, validar por clasificaci�n directa (modo legacy)
+        if (item == null || item.data == null) return false;
+
         if (InspectionTracker.Instance == null)
-        {
-            return data.classification == acceptedClassification;
-        }
+            return item.data.classification == acceptedClassification;
 
-        // Validar bas�ndose en caracter�sticas descubiertas
         int correctCount;
-        bool isValid = InspectionTracker.Instance.ValidateClassification(acceptedClassification, out correctCount);
+        bool isValid = InspectionTracker.Instance.ValidateClassification(item, acceptedClassification, out correctCount);
 
-        Debug.Log($"[ItemContainer] Validaci�n - Contenedor: {acceptedClassification} | Correcto: {isValid} | Caracter�sticas v�lidas: {correctCount}");
-
+        Debug.Log($"[ItemContainer] Contenedor: {acceptedClassification} | Correcto: {isValid} | Características válidas: {correctCount}");
         return isValid;
     }
 

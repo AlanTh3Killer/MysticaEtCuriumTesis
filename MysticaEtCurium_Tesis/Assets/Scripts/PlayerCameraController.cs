@@ -3,11 +3,11 @@ using UnityEngine;
 public class PlayerCameraController : MonoBehaviour
 {
     [SerializeField] private Transform playerBody;
-    [SerializeField] private float mouseSensitivity = 300f;
+    [SerializeField] private float mouseSensitivity = 3f;
 
     // Rango de sensibilidad normalizada (ajusta a tu gusto)
-    private const float SENSIBILIDAD_MIN = 50f;
-    private const float SENSIBILIDAD_MAX = 600f;
+    private const float SENSIBILIDAD_MIN = 0.8f;
+    private const float SENSIBILIDAD_MAX = 10f;
 
     private float xRotation = 0f;
 
@@ -18,8 +18,8 @@ public class PlayerCameraController : MonoBehaviour
 
     void Update()
     {
-        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
-        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
 
         xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, -75f, 75f);
